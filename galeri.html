@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeri karya | Nasrul Sarif</title>
-<meta name="description" content="Galeri desain Nasrul Sarif untuk tiap klien.">
+<meta name="description" content="Galeri desain Nasrul Sarif untuk tiap klien." data-en-content="Design gallery of Nasrul Sarif, by client.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&amp;display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -13,8 +13,9 @@
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="logo-putih.svg" alt="Logo TN, ke halaman utama" width="67" height="44"></a>
-    <a class="btn back" href="index.html#karya">Kembali ke karya</a>
+    <a class="logo" href="index.html"><img src="logo-putih.svg" alt="Logo TN, ke halaman utama" data-en-alt="TN logo, go to home page" width="67" height="44"></a>
+    <a class="btn back" href="index.html#karya" data-en="Back to work">Kembali ke karya</a>
+    <button class="lang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 4 5.700 4 9s-1 6.300-4 9c-3-2.700-4-5.700-4-9s1-6.300 4-9z"/></svg><span></span></button>
   </div>
 </header>
 
@@ -29,31 +30,32 @@
     <ul class="shots"></ul>
     <p class="empty" hidden></p>
     <div class="product" hidden>
-      <div class="thumbs" role="group" aria-label="Pilih tampilan"></div>
+      <div class="thumbs" role="group" aria-label="Pilih tampilan" data-en-aria-label="Choose a view"></div>
       <div class="stage">
         <img alt="">
-        <button class="zoom" type="button" aria-label="Perbesar gambar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.500 5.500"/></svg></button>
+        <button class="zoom" type="button" aria-label="Perbesar gambar" data-en-aria-label="Enlarge image"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.500 5.500"/></svg></button>
         <div class="step">
-          <button class="step-prev" type="button" aria-label="Tampilan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button>
-          <button class="step-next" type="button" aria-label="Tampilan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
+          <button class="step-prev" type="button" aria-label="Tampilan sebelumnya" data-en-aria-label="Previous view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button>
+          <button class="step-next" type="button" aria-label="Tampilan berikutnya" data-en-aria-label="Next view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
         </div>
       </div>
       <div class="detail"><dl></dl></div>
     </div>
-    <nav class="others" aria-label="Galeri lain"><b>Galeri lain</b></nav>
+    <nav class="others" aria-label="Galeri lain" data-en-aria-label="More galleries"><b data-en="More galleries">Galeri lain</b></nav>
   </div>
 </main>
 
-<dialog class="viewer" aria-label="Gambar ukuran penuh">
-  <nav aria-label="Kontrol gambar">
-    <button class="prev" type="button">Sebelumnya</button>
-    <button class="next" type="button">Berikutnya</button>
-    <button class="close" type="button">Tutup</button>
+<dialog class="viewer" aria-label="Gambar ukuran penuh" data-en-aria-label="Full-size image">
+  <nav aria-label="Kontrol gambar" data-en-aria-label="Image controls">
+    <button class="prev" type="button" data-en="Previous">Sebelumnya</button>
+    <button class="next" type="button" data-en="Next">Berikutnya</button>
+    <button class="close" type="button" data-en="Close">Tutup</button>
   </nav>
   <img alt="">
   <p></p>
 </dialog>
 
+<script src="bahasa.js"></script>
 <script src="galeri.js"></script>
 <script src="script.js"></script>
 </body>

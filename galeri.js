@@ -1,37 +1,38 @@
+// T("teks Indonesia", "English text") memilih teks sesuai bahasa (lihat bahasa.js).
 // TAMBAH KARYA: simpan gambar di folder karya/<klien>/, lalu daftarkan di sini.
 // Galeri biasa:  gambar: [["nama-file.jpg", "Deskripsi gambar", "Caption (boleh kosong)"]]
 // Gaya produk:   desain: [{ id, nama, jenis, poster, info, gambar: [["file", "Deskripsi", "Label"]] }]
 //                poster jadi thumbnail, gambar tampil di halaman produknya.
-const jersey = (id, nama, ciri) => ({
+const jersey = (id, nama, ciri, look) => ({
   id, nama, jenis: "Knit Jersey Design", poster: `${id}-poster.webp`,
-  info: [["Seri", "Knitted Crewneck Jersey Series"], ["Tahun", "2026"], ["Tampilan", "3D depan, 2D depan, 2D belakang"]],
+  info: [[T("Seri", "Series"), "Knitted Crewneck Jersey Series"], [T("Tahun", "Year"), "2026"], [T("Tampilan", "Views"), T("3D depan, 2D depan, 2D belakang", "3D front, 2D front, 2D back")]],
   gambar: [
-    [`${id}-3d.webp`, `Mockup 3D jersey ${nama} tampak depan, ${ciri}`, "3D depan"],
-    [`${id}-2d-depan.webp`, `Gambar 2D jersey ${nama} tampak depan`, "2D depan"],
-    [`${id}-2d-belakang.webp`, `Gambar 2D jersey ${nama} tampak belakang`, "2D belakang"],
+    [`${id}-3d.webp`, T(`Mockup 3D jersey ${nama} tampak depan, ${ciri}`, `3D mockup of the ${nama} jersey, front view, ${look}`), T("3D depan", "3D front")],
+    [`${id}-2d-depan.webp`, T(`Gambar 2D jersey ${nama} tampak depan`, `2D drawing of the ${nama} jersey, front view`), T("2D depan", "2D front")],
+    [`${id}-2d-belakang.webp`, T(`Gambar 2D jersey ${nama} tampak belakang`, `2D drawing of the ${nama} jersey, back view`), T("2D belakang", "2D back")],
   ],
 });
 const KLIEN = {
-  ez: { nama: "EZ Sportswear", jenis: "Brand sportswear dari PT Mardi Persada Group", gambar: [] },
-  trc: { nama: "CV. TRC Garment", jenis: "Jersey dan media sosial", gambar: [
-    ["01.jpg", "Tiga jersey futsal: motif kamuflase oranye, sapuan kuas biru, dan garis merah biru"],
+  ez: { nama: "EZ Sportswear", jenis: T("Brand sportswear dari PT Mardi Persada Group", "Sportswear brand of PT Mardi Persada Group"), gambar: [] },
+  trc: { nama: "CV. TRC Garment", jenis: T("Jersey dan media sosial", "Jerseys and social media"), gambar: [
+    ["01.jpg", T("Tiga jersey futsal: motif kamuflase oranye, sapuan kuas biru, dan garis merah biru", "Three futsal jerseys: orange camouflage, blue brush strokes, and red and blue stripes")],
   ] },
-  aether: { nama: "Aether.Troupe", jenis: "Jersey dan brand sendiri", gambar: [
-    ["01.jpg", "Jersey putih, buku panduan ukuran, dan kaos putih berlogo Aether.Troupe"],
+  aether: { nama: "Aether.Troupe", jenis: T("Jersey dan brand sendiri", "Jerseys and own brand"), gambar: [
+    ["01.jpg", T("Jersey putih, buku panduan ukuran, dan kaos putih berlogo Aether.Troupe", "White jersey, size guide booklet, and white T-shirt with the Aether.Troupe logo")],
   ] },
-  matchpoint: { nama: "CV. Match Point", jenis: "Jersey, merchandise, dan media sosial", gambar: [
-    ["01.jpg", "Merchandise Match Point: gantungan kunci, pin, kalender, tas kertas, dan botol minum"],
+  matchpoint: { nama: "CV. Match Point", jenis: T("Jersey, merchandise, dan media sosial", "Jerseys, merchandise, and social media"), gambar: [
+    ["01.jpg", T("Merchandise Match Point: gantungan kunci, pin, kalender, tas kertas, dan botol minum", "Match Point merchandise: key ring, pins, calendar, paper bag, and drink bottle")],
   ] },
   // logo: null = belum ada file logo, jadi cuma nama yang tampil
-  galileo: { nama: "Galileo Maritime Academy", jenis: "Poster, brosur, dan media sosial", logo: null, gambar: [
-    ["01.jpg", "Poster kursus IYT Worldwide VHF SRC"],
-    ["02.jpg", "Poster kursus IYT Master of Yachts 200 Ton Limited"],
-    ["03.jpg", "Brosur daftar kursus: halaman dalam dan sampul"],
+  galileo: { nama: "Galileo Maritime Academy", jenis: T("Poster, brosur, dan media sosial", "Posters, brochures, and social media"), logo: null, gambar: [
+    ["01.jpg", T("Poster kursus IYT Worldwide VHF SRC", "IYT Worldwide VHF SRC course poster")],
+    ["02.jpg", T("Poster kursus IYT Master of Yachts 200 Ton Limited", "IYT Master of Yachts 200 Ton Limited course poster")],
+    ["03.jpg", T("Brosur daftar kursus: halaman dalam dan sampul", "Course list brochure: inside pages and cover")],
   ] },
-  "tn-concept-lab": { nama: "TN Concept Lab", jenis: "Desain konsep pribadi, bukan pesanan klien", logo: "logo-putih.svg", desain: [
-    jersey("inglaterra", "Inglaterra", "putih merah nomor 88"),
-    jersey("argentina", "República Argentina", "putih biru nomor 10"),
-    jersey("brasil", "Brasil", "kuning hijau nomor 9"),
+  "tn-concept-lab": { nama: "TN Concept Lab", jenis: T("Desain konsep pribadi, bukan pesanan klien", "Personal concept designs, not client commissions"), logo: "logo-putih.svg", desain: [
+    jersey("inglaterra", "Inglaterra", "putih merah nomor 88", "white and red, number 88"),
+    jersey("argentina", "República Argentina", "putih biru nomor 10", "white and blue, number 10"),
+    jersey("brasil", "Brasil", "kuning hijau nomor 9", "yellow and green, number 9"),
   ] },
 };
 
@@ -47,7 +48,7 @@ else {
   const produk = klien.desain?.find((d) => d.id === param.get("desain"));
   const foto = produk ? produk.gambar : klien.gambar || [];
 
-  document.title = `${produk ? produk.nama + " | " : ""}${klien.nama} | Galeri Nasrul Sarif`;
+  document.title = `${produk ? produk.nama + " | " : ""}${klien.nama} | ${T("Galeri Nasrul Sarif", "Nasrul Sarif Gallery")}`;
   $("h1").textContent = produk ? produk.nama : klien.nama;
   $(".kind").textContent = produk ? produk.jenis : klien.jenis;
   if (produk || klien.logo === null) $(".client-logo").hidden = true;
@@ -80,7 +81,7 @@ else {
     // Halaman produk
     $(".gallery").classList.add("is-product");
     $(".shots").hidden = true; $(".product").hidden = false;
-    $(".back").textContent = "Kembali ke galeri"; $(".back").href = galeri;
+    $(".back").textContent = T("Kembali ke galeri", "Back to gallery"); $(".back").href = galeri;
     $(".detail").prepend($(".heading"));
     const besar = $(".stage img");
     foto.forEach(([file, , label], i) => {
@@ -95,9 +96,9 @@ else {
     $(".zoom").addEventListener("click", () => viewer.showModal());
     $(".step-prev").addEventListener("click", () => show(now - 1));
     $(".step-next").addEventListener("click", () => show(now + 1));
-    for (const [k, v] of [["Proyek", `${klien.nama}, konsep pribadi`], ...produk.info]) $(".detail dl").append(make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v })));
+    for (const [k, v] of [[T("Proyek", "Project"), T(`${klien.nama}, konsep pribadi`, `${klien.nama}, personal concept`)], ...produk.info]) $(".detail dl").append(make("div", {}, make("dt", { textContent: k }), make("dd", { textContent: v })));
     show(0);
-    $(".others b").textContent = "Desain lain";
+    $(".others b").textContent = T("Desain lain", "More designs");
     for (const d of klien.desain) if (d !== produk) lain(`${galeri}&desain=${d.id}`, d.nama);
   } else {
     for (const d of klien.desain || []) {
@@ -106,13 +107,13 @@ else {
     }
     foto.forEach(([file, ket, caption], i) => {
       const b = make("button", { type: "button" }, make("img", { loading: i < 3 ? "eager" : "lazy", alt: "", src: url(file) }));
-      b.setAttribute("aria-label", `Perbesar: ${ket}`);
+      b.setAttribute("aria-label", T(`Perbesar: ${ket}`, `Enlarge: ${ket}`));
       b.addEventListener("click", () => { show(i); viewer.showModal(); });
       $(".shots").append(make("li", {}, b, ...(caption ? [make("p", { textContent: caption })] : [])));
     });
     if (!foto.length && !klien.desain) {
       $(".shots").hidden = true; $(".empty").hidden = false;
-      $(".empty").textContent = "Desain di galeri ini sedang disiapkan. Sementara ini, lihat galeri lain di bawah.";
+      $(".empty").textContent = T("Desain di galeri ini sedang disiapkan. Sementara ini, lihat galeri lain di bawah.", "Designs for this gallery are on the way. In the meantime, see the other galleries below.");
     }
     for (const [k, v] of Object.entries(KLIEN)) if (k !== id) lain(`galeri.html?klien=${k}`, v.nama);
   }
