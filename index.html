@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&amp;display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <a class="skip" href="#karya" data-en="Skip to Work">Langsung ke Karya</a>
@@ -17,13 +17,13 @@
   CARA GANTI ISI
   - Teks: ganti langsung di file ini. Isi data-en="..." adalah versi Inggrisnya,
     jadi ganti dua-duanya.
-  - Foto diri: taruh foto tanpa latar (PNG transparan) di folder ini, lalu di
-    canvas data-poster="foto" tambahkan  data-photo="foto.png"
+  - Foto diri: ganti file foto.webp dengan foto tanpa latar (transparan).
+    Fotonya otomatis dibuat hitam putih.
   - Karya: gambar tiap klien ada di folder karya/, daftarnya di galeri.js-->
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#home"><img src="logo-putih.svg?v=12" alt="Logo TN, kembali ke atas" data-en-alt="TN logo, back to top" width="74" height="44"></a>
+    <a class="logo" href="#home"><img src="logo-putih.svg?v=21" alt="Logo TN, kembali ke atas" data-en-alt="TN logo, back to top" width="74" height="44"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
     <nav id="menu-utama" aria-label="Menu utama" data-en-aria-label="Main menu">
       <a href="#home" data-en="Home">Beranda</a>
@@ -41,7 +41,7 @@
     <canvas class="burn" data-burn="hero" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-text">
-        <p class="salam" data-en="Hi, I&apos;m">Halo, saya</p>
+        <p class="salam" data-en="Hi, I&rsquo;m">Halo, saya</p>
         <h1 class="last">Nasrul Sarif</h1>
         <p class="role" data-en="Graphic Designer / Sport Shirt Designer">Desainer Grafis / Desainer Pakaian Olahraga</p>
         <p class="intro" data-en="Working in graphic and sport shirt design since 2019, with more than 5,000 designs for a wide range of sports teams.">Berpengalaman sejak 2019 di bidang desain grafis dan pakaian olahraga, dengan lebih dari 5.000 desain untuk berbagai tim olahraga.</p>
@@ -51,7 +51,7 @@
         </div>
       </div>
       <figure class="player">
-        <canvas data-poster="foto" role="img" aria-label="Bola sepak di depan logo TN" data-en-aria-label="Football in front of the TN logo"></canvas>
+        <canvas data-poster="foto" data-photo="foto.webp?v=22" role="img" aria-label="Potret hitam putih Nasrul Sarif di depan logo TN" data-en-aria-label="Black and white portrait of Nasrul Sarif in front of the TN logo"></canvas>
         <figcaption><img src="logo.svg" alt="" width="67" height="40"><span data-en="Available for Projects">Terbuka untuk Proyek</span></figcaption>
       </figure>
     </div>
@@ -97,8 +97,8 @@
     <ol class="timeline">
       <li class="now"><time data-en="September 2024 &ndash; Present">September 2024 &ndash; Sekarang</time><h3>EZ Sportswear (PT Mardi Persada Group)</h3><p class="as" data-en="Sport Shirt Designer">Desainer Pakaian Olahraga</p><p data-en="Responsible for producing designs to customer requirements <strong>at high volume</strong>, and for coordinating with the production team so the results match the design and <strong>production errors stay low</strong>.">Bertanggung jawab menghasilkan desain sesuai kebutuhan pelanggan dengan <strong>produktivitas tinggi</strong> serta memastikan kesesuaian hasil melalui koordinasi dengan tim produksi untuk <strong>meminimalkan kesalahan produksi</strong>.</p></li>
       <li><time data-en="May 2022 &ndash; June 2025">Mei 2022 &ndash; Juni 2025</time><h3>Aether.Troupe</h3><p class="as" data-en="Solo Project">Proyek Mandiri</p><p data-en="Founded and ran my own brand, from reading trends to designing the products. <strong>Sold more than 4,000 pieces in under two years</strong>.">Merintis dan menjalankan merek sendiri, dari membaca tren sampai desain produknya. <strong>Terjual lebih dari 4.000 potong dalam waktu kurang dari dua tahun</strong>.</p></li>
-      <li><time data-en="February 2024 &ndash; August 2024">Februari 2024 &ndash; Agustus 2024</time><h3>CV. TRC Garment</h3><p class="as" data-en="Sport Shirt and Content Designer">Desainer Pakaian Olahraga dan Konten</p><p data-en="Designed sport shirts and social media content that <strong>met the company&apos;s quality standards</strong>.">Mendesain pakaian olahraga dan konten media sosial dengan <strong>kualitas sesuai standar perusahaan</strong>.</p></li>
-      <li><time data-en="November 2019 &ndash; January 2024">November 2019 &ndash; Januari 2024</time><h3>CV. Match Point</h3><p class="as" data-en="Sport Shirt and Graphic Designer">Desainer Pakaian Olahraga dan Desainer Grafis</p><p data-en="Created <strong>more than 2,000 sports designs</strong>, mainly sport shirts that carry a team&apos;s identity. Also handled social media content design.">Membuat <strong>lebih dari 2.000 desain</strong> untuk kebutuhan olahraga, terutama pakaian olahraga yang membawa identitas tim. Juga memegang desain konten media sosial.</p></li>
+      <li><time data-en="February 2024 &ndash; August 2024">Februari 2024 &ndash; Agustus 2024</time><h3>CV. TRC Garment</h3><p class="as" data-en="Sport Shirt and Content Designer">Desainer Pakaian Olahraga dan Konten</p><p data-en="Designed sport shirts and social media content that <strong>met the company&rsquo;s quality standards</strong>.">Mendesain pakaian olahraga dan konten media sosial dengan <strong>kualitas sesuai standar perusahaan</strong>.</p></li>
+      <li><time data-en="November 2019 &ndash; January 2024">November 2019 &ndash; Januari 2024</time><h3>CV. Match Point</h3><p class="as" data-en="Sport Shirt and Graphic Designer">Desainer Pakaian Olahraga dan Desainer Grafis</p><p data-en="Created <strong>more than 2,000 sports designs</strong>, mainly sport shirts that carry a team&rsquo;s identity. Also handled social media content design.">Membuat <strong>lebih dari 2.000 desain</strong> untuk kebutuhan olahraga, terutama pakaian olahraga yang membawa identitas tim. Juga memegang desain konten media sosial.</p></li>
       <li><time data-en="February 2023 &ndash; April 2023">Februari 2023 &ndash; April 2023</time><h3>Galileo Maritime Academy</h3><p class="as" data-en="Graphic Designer, Freelance">Desainer Grafis Lepas</p><p data-en="Worked with academy staff on <strong>promotional material for prospective students and sponsors</strong>, social media content, and special event material.">Merancang <strong>materi promosi untuk calon mahasiswa dan sponsor</strong>, konten media sosial, serta materi acara khusus bersama staf akademi.</p></li>
     </ol>
   </section>
@@ -109,28 +109,28 @@
       <div class="head"><h2><i>03</i> <span data-en="Selected Work">Karya Pilihan</span></h2><hr><span data-en="Clients and Projects">Klien dan Proyek</span></div>
       <div class="cards">
         <a class="card" href="galeri.html?klien=ez">
-          <div class="tile" style="--logo: url(karya/ez/logo.png)"><span class="glow"></span><h3><img src="karya/ez/logo.png" alt="EZ Sportswear" width="311" height="201"></h3></div>
-          <div class="info"><ul class="tags"><li data-en="Sportswear">Pakaian Olahraga</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="karya/ez/logo.svg?v=21" alt="" width="160" height="101"></div>
+          <div class="info"><div><h3>EZ Sportswear</h3><ul class="tags"><li data-en="Sportswear">Pakaian Olahraga</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
         <a class="card" href="galeri.html?klien=trc">
-          <div class="tile" style="--logo: url(karya/trc/logo.png)"><span class="glow"></span><h3><img src="karya/trc/logo.png" alt="CV. TRC Garment" width="710" height="385"></h3></div>
-          <div class="info"><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Social Media">Media Sosial</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="karya/trc/logo.svg?v=21" alt="" width="394" height="216"></div>
+          <div class="info"><div><h3>CV. TRC Garment</h3><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Social Media">Media Sosial</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
         <a class="card" href="galeri.html?klien=aether">
-          <div class="tile" style="--logo: url(karya/aether/logo.png)"><span class="glow"></span><h3><img src="karya/aether/logo.png" alt="Aether.Troupe" width="1223" height="589"></h3></div>
-          <div class="info"><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Own Brand">Merek Sendiri</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="karya/aether/logo.png" alt="" width="1223" height="589"></div>
+          <div class="info"><div><h3>Aether.Troupe</h3><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Own Brand">Merek Sendiri</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
         <a class="card" href="galeri.html?klien=matchpoint">
-          <div class="tile" style="--logo: url(karya/matchpoint/logo.png)"><span class="glow"></span><h3><img src="karya/matchpoint/logo.png" alt="CV. Match Point" width="583" height="176"></h3></div>
-          <div class="info"><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Merchandise">Suvenir</li><li data-en="Social Media">Media Sosial</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="karya/matchpoint/logo.svg?v=21" alt="" width="378" height="114"></div>
+          <div class="info"><div><h3>CV. Match Point</h3><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Merchandise">Suvenir</li><li data-en="Social Media">Media Sosial</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
         <a class="card" href="galeri.html?klien=galileo">
-          <div class="tile teks"><span class="glow" data-nama="Galileo Maritime Academy" aria-hidden="true"></span><h3>Galileo Maritime Academy</h3></div>
-          <div class="info"><ul class="tags"><li>Poster</li><li data-en="Brochure">Brosur</li><li data-en="Social Media">Media Sosial</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="karya/galileo/logo.svg?v=21" alt="" width="378" height="106"></div>
+          <div class="info"><div><h3>Galileo Maritime Academy</h3><ul class="tags"><li>Poster</li><li data-en="Brochure">Brosur</li><li data-en="Social Media">Media Sosial</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
         <a class="card" href="galeri.html?klien=tn-concept-lab">
-          <div class="tile" style="--logo: url(logo-putih.svg?v=12)"><span class="glow"></span><h3><img src="logo-putih.svg?v=12" alt="TN Concept Lab" width="294" height="174"></h3></div>
-          <div class="info"><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Personal Concept">Konsep Pribadi</li></ul><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
+          <div class="tile"><img src="logo-putih.svg?v=21" alt="" width="294" height="174"></div>
+          <div class="info"><div><h3>TN Concept Lab</h3><ul class="tags"><li data-en="Sport Shirts">Pakaian Olahraga</li><li data-en="Personal Concept">Konsep Pribadi</li></ul></div><span class="go" data-en="View Gallery">Lihat Galeri</span></div>
         </a>
       </div>
     </div>
@@ -139,12 +139,13 @@
   <section id="kontak" class="contact block">
     <canvas class="burn" data-burn="contact" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h2><span class="first" data-en="Got a Project?">Punya Proyek?</span> <span class="last" data-en="Let&apos;s Play">Ayo Main Bareng</span></h2>
+      <h2><span class="first" data-en="Got a Project?">Punya Proyek?</span> <span class="last">Let&rsquo;s Connect</span></h2>
       <p data-en="Reach me through any of the contacts below.">Hubungi saya lewat salah satu kontak di bawah ini.</p>
+      <!-- Ikon: WhatsApp dan Instagram dari Simple Icons (CC0), surel dari Material Icons (Apache 2.0) -->
       <ul>
-        <li><a href="https://wa.me/6282320728410"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.500 6.500l.8-1.800-2.200-1.200-1 .9c-1-.5-1.600-1.100-2.100-2.100l.9-1-1.100-2.200z"/></svg><span>WhatsApp</span>+62 823-2072-8410</a></li>
-        <li><a href="https://www.instagram.com/thirstynas/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.01"/></svg><span>Instagram</span>@thirstynas</a></li>
-        <li><a href="mailto:nasgrphc@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><span data-en="Email">Surel</span>nasgrphc@gmail.com</a></li>
+        <li><a href="https://wa.me/6282320728410"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span>+62 823-2072-8410</a></li>
+        <li><a href="https://www.instagram.com/thirstynas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span>@thirstynas</a></li>
+        <li><a href="mailto:nasgrphc@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span data-en="Email">Surel</span>nasgrphc@gmail.com</a></li>
       </ul>
     </div>
   </section>
@@ -152,7 +153,7 @@
 
 <footer class="wrap">&copy; 2026 Nasrul Sarif</footer>
 
-<script src="bahasa.js?v=12"></script>
-<script src="script.js?v=12"></script>
+<script src="bahasa.js?v=23"></script>
+<script src="script.js?v=23"></script>
 </body>
 </html>

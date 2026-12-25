@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&amp;display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
     <a class="back" href="index.html#karya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg><span data-en="Back to Work">Kembali ke Karya</span></a>
-    <a class="logo" href="index.html"><img src="logo-putih.svg?v=12" alt="Logo TN, ke halaman utama" data-en-alt="TN logo, go to home page" width="74" height="44"></a>
+    <a class="logo" href="index.html"><img src="logo-putih.svg?v=21" alt="Logo TN, ke halaman utama" data-en-alt="TN logo, go to home page" width="74" height="44"></a>
     <button class="lang" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.600 9h16.800M3.600 15h16.800"/></svg><span class="kode"><b>ID</b><b>EN</b></span></button>
   </div>
 </header>
@@ -22,7 +22,7 @@
 <main class="gallery">
   <canvas class="burn" data-burn="galeri" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="heading">
+    <div class="heading" aria-live="polite">
       <img class="client-logo" alt="" width="260" height="84">
       <h1></h1>
       <p class="kind"></p>
@@ -41,6 +41,10 @@
       </div>
       <div class="detail"><dl></dl></div>
     </div>
+    <nav class="pindah" aria-label="Pindah halaman" data-en-aria-label="Browse pages">
+      <a class="ke-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500M11 5l-7 7 7 7"/></svg><span></span></a>
+      <a class="ke-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.500M13 5l7 7-7 7"/></svg><span></span></a>
+    </nav>
     <nav class="others" aria-label="Galeri lain" data-en-aria-label="More galleries"><b data-en="More Galleries">Galeri Lain</b></nav>
   </div>
 </main>
@@ -55,8 +59,8 @@
   <p></p>
 </dialog>
 
-<script src="bahasa.js?v=12"></script>
-<script src="galeri.js?v=12"></script>
-<script src="script.js?v=12"></script>
+<script src="bahasa.js?v=23"></script>
+<script src="galeri.js?v=23"></script>
+<script src="script.js?v=23"></script>
 </body>
 </html>

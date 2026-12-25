@@ -36,6 +36,12 @@ function grain(ctx, w, h, amount) {
 // Latar bergerak. Pita cahaya: x (0..1.6), y (0..1) pusat; a arah; near/far lebar kedua sisi; len panjang; p kuat
 // bebas(x, y, sempit): 0 = area teks, cahaya ditahan di ungu tua supaya tulisan terbaca; 1 = boleh terang penuh
 const KECEPATAN = 1;      // 0.5 lebih pelan, 2 lebih cepat
+// Gerakan latar disambung antar halaman, supaya tidak meloncat saat pindah desain
+let sambung = 0;
+try {
+  const awal = Number(sessionStorage.getItem("awal")) || performance.timeOrigin;
+  sessionStorage.setItem("awal", awal); sambung = (performance.timeOrigin - awal) / 1000;
+} catch {}
 const BATAS_TEKS = 0.21;  // terang maksimum di belakang teks
 const tepi = (x, y, sempit) => (sempit ? 0 : Math.max(smooth(0.74, 0.92, x), 1 - smooth(0.03, 0.13, x)));
 const burns = {
@@ -106,7 +112,7 @@ function siapkanLatar(canvas) {
   };
   ukur();
   const gambar = (detik) => {
-    const t = detik * KECEPATAN;
+    const t = (detik + sambung) * KECEPATAN;
     const s = b.s.map((o, i) => {
       const a = o.a + 0.2 * Math.sin(t * 0.27 + i * 1.7);
       return { c: Math.cos(a), q: Math.sin(a), bend: o.bend, len: 1 / o.len, near: 1 / o.near, far: 1 / o.far, fase: o.len * 20 - t * 0.7,
@@ -170,7 +176,7 @@ mulaiLatar();
 // Bentuk logo TN (dari logo.svg), dipakai di belakang foto
 const LOGO = new Path2D("M265.35 53.09l-24.44 42.34 -17.9 -42.34 -29.41 0c-8.22,0 -15.28,4.08 -19.39,11.2l-66.87 115.82 42.34 0 24.44 -42.34 24.45 -42.34 0 0 17.9 42.34 -24.45 42.34 29.41 0c8.22,0 15.28,-4.08 19.39,-11.2l66.87 -115.82 -42.34 0zm-214.49 127.02l45.89 0 24.44 -42.34 -42.34 0 20.83 -36.07 -10.85 -6.27 14.47 0 42.34 0 24.44 -42.34 -42.34 0 24.44 -42.34 -29.41 0c-8.22,0 -15.28,4.08 -19.39,11.2l-17.98 31.14 -29.41 0c-8.22,0 -15.28,4.08 -19.39,11.2l-17.98 31.14 42.34 0 -29.5 51.09c-4.11,7.12 -4.11,15.27 0,22.39 4.11,7.12 11.17,11.2 19.39,11.2z");
 
-// Angka atau logo raksasa yang bergerak kabur
+// Angka atau logo raksasa yang bergerak kabur. Jejak logo dibuat ke dua arah supaya tetap tepat di tengah.
 function paintNumber(ctx, w, h, text, o) {
   const k = 4, sw = Math.round(w / k), sh = Math.round(h / k), c = layer(sw, sh), g = c.getContext("2d", { willReadFrequently: true });
   g.font = `800 ${o.size * sh}px "Scoutie Sans", "Arial Black", sans-serif`;
@@ -178,7 +184,7 @@ function paintNumber(ctx, w, h, text, o) {
   const steps = 44, blur = o.blur * sh;
   g.globalCompositeOperation = "lighter"; g.globalAlpha = 1 / steps;
   for (let i = 0; i < steps; i++) {
-    const t = (i / (steps - 1)) ** 1.7;
+    const u = i / (steps - 1), t = o.logo ? Math.sign(u - 0.5) * Math.abs(2 * u - 1) ** 1.7 : u ** 1.7;
     const x = o.x * sw - Math.cos(o.a) * blur * t, y = o.y * sh - Math.sin(o.a) * blur * t;
     if (o.logo) {
       const z = (o.size * sw) / 289;
@@ -324,24 +330,17 @@ function paintFloor(ctx, w, h, kind) {
   ctx.putImageData(d, 0, 0);
 }
 
-// Foto tanpa latar -> hitam putih kontras, dengan pantulan cahaya burn
+// Foto tanpa latar -> hitam putih. Lebarnya memenuhi panel dan menempel di tepi bawah.
 function paintPhoto(ctx, w, h, img) {
-  const s = Math.min((w * 1.08) / img.width, (h * 0.94) / img.height), iw = img.width * s, ih = img.height * s;
-  const c = layer(w, h), g = c.getContext("2d"), put = () => g.drawImage(img, (w - iw) / 2, h - ih, iw, ih);
+  const iw = w, ih = img.height * w / img.width, atas = h - ih;
+  const c = layer(w, h), g = c.getContext("2d"), put = () => g.drawImage(img, 0, atas, iw, ih);
   put();
   g.globalCompositeOperation = "saturation"; g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
-  // kontras lebih tegas, bentuk wajah tetap
-  const copy = layer(w, h); copy.getContext("2d").drawImage(c, 0, 0);
-  g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.75; g.drawImage(copy, 0, 0);
-  g.globalCompositeOperation = "screen"; g.globalAlpha = 0.32; g.drawImage(copy, 0, 0); g.globalAlpha = 1;
-  const glow = g.createLinearGradient(w * 0.35, h * 0.3, w, h);
-  glow.addColorStop(0.35, "rgb(0 0 0 / 0)"); glow.addColorStop(1, `rgba(${RIM},.75)`);
-  g.globalCompositeOperation = "soft-light"; g.fillStyle = glow; g.fillRect(0, 0, w, h);
   g.globalCompositeOperation = "destination-in"; put();
   ctx.drawImage(c, 0, 0);
 }
 const posters = {
-  foto: { no: { logo: true, x: 0.54, y: 0.235, size: 0.74, a: -0.4, blur: 0.08, p: 1.02 }, type: "sepakbola", ball: { x: 0.5, y: 0.71, r: 0.31, rot: [0.5, 0.35, 0.3], a: -0.9, trail: 0.7 },
+  foto: { no: { logo: true, x: 0.5, y: 0.5, size: 1.6, a: -0.4, blur: 0.04, p: 1.02 }, type: "sepakbola", ball: { x: 0.5, y: 0.71, r: 0.31, rot: [0.5, 0.35, 0.3], a: -0.9, trail: 0.7 },
     burn: [{ x: 0.85, y: 0.98, a: -0.7, near: 0.08, far: 0.14, len: 0.4, p: 0.8, bend: 0.2 }] },
   lapangan: { no: { x: 0.5, y: 0.22, size: 0.56, a: 0.1, blur: 0.09, p: 1.1 }, floor: "lapangan",
     burn: [{ x: 0.2, y: 0.38, a: 0, near: 0.06, far: 0.16, len: 0.5, p: 0.6, bend: 0 }] },
@@ -371,8 +370,8 @@ async function drawPoster(canvas) {
   if (!tall) { ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); paintBurn(ctx, w, h, o.burn); }
   paintNumber(ctx, w, h, canvas.dataset.no, o.no);
   if (o.floor) paintFloor(ctx, w, h, o.floor);
-  if (photo) paintPhoto(ctx, w, h, photo);
-  else if (o.ball) paintBall(ctx, o.type || canvas.dataset.poster, { ...o.ball, x: o.ball.x * w, y: o.ball.y * h, r: o.ball.r * w, trail: o.ball.trail * w });
+  if (photo) { grain(ctx, w, h, 16); return paintPhoto(ctx, w, h, photo); } // butiran cuma di logo, bukan di wajah
+  if (o.ball) paintBall(ctx, o.type || canvas.dataset.poster, { ...o.ball, x: o.ball.x * w, y: o.ball.y * h, r: o.ball.r * w, trail: o.ball.trail * w });
   grain(ctx, w, h, 16);
 }
 // Nama yang panjang otomatis mengecil supaya muat selebar layar
