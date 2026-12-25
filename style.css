@@ -57,17 +57,20 @@ canvas, img, svg { display: block; }
 .nav .btn { padding: 9px 16px; }
 .menu { display: none; font: 700 1rem var(--body); color: var(--text); background: none; border: 2px solid var(--line); padding: 9px 14px; cursor: pointer; }
 
-.lang { flex: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 2px solid var(--line); background: none; color: var(--text); font: 700 1rem var(--body); cursor: pointer; }
-.lang:hover { border-color: var(--burn-3); color: var(--burn-3); }
-.lang svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-
+.lang { flex: none; display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; height: 44px; padding: 0 4px; border: 0; background: none; color: var(--text); cursor: pointer; }
+.lang svg { display: block; flex: none; width: 22px; height: 22px; }
+.kode { display: flex; gap: 8px; font: 900 .8125rem/1 var(--display); font-stretch: 150%; }
+.kode b { padding-block: 4px; font-weight: inherit; color: var(--muted); border-bottom: 2px solid transparent; }
+.kode .aktif { color: var(--text); border-color: var(--burn-3); }
+.lang:hover svg, .lang:hover b { color: var(--burn-3); }
 /* Pembuka */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--nav) + 36px) 0 56px; min-height: min(100svh, 900px); display: grid; align-items: center; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--nav) + 32px) 0 32px; min-height: 100svh; display: grid; align-items: center; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
 .role { margin-top: clamp(24px, 3vw, 38px); font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; color: var(--burn-3); }
 .intro { margin-top: 10px; max-width: 46ch; font-size: 1.125rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.player { box-shadow: 0 24px 70px rgb(0 0 0 / .55); }
+/* Lebar gambar ikut tinggi layar, supaya selalu utuh dan tepat di tengah */
+.player { width: 100%; max-width: max(260px, (100svh - var(--nav) - 128px) * .8); justify-self: end; box-shadow: 0 24px 70px rgb(0 0 0 / .55); }
 .player canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; }
 .player figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; background: var(--text); color: var(--bg); font-weight: 600; }
 .player figcaption img { height: 40px; width: auto; }
@@ -102,12 +105,16 @@ h3 { font: 600 1.3rem/1.25 var(--body); }
 .tools b { font-weight: 600; font-size: 1rem; }
 
 /* Pengalaman */
-.timeline { border-left: 2px solid var(--burn-2); margin-left: 8px; }
-.timeline li { position: relative; padding: 0 0 48px clamp(26px, 4vw, 44px); }
+/* --tgl: tinggi kotak tanggal. Bulatan dan garis selalu lurus dengan tengahnya. */
+.timeline { --tgl: 32px; --bulat: 20px; }
+.timeline li { position: relative; padding: 0 0 48px calc(var(--bulat) + clamp(16px, 3vw, 28px)); }
 .timeline li:last-child { padding-bottom: 0; }
-.timeline li::before { content: ""; position: absolute; left: -10px; top: 7px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--burn-2); }
+.timeline li::before, .timeline li::after { content: ""; position: absolute; box-sizing: border-box; }
+.timeline li::after { left: calc(var(--bulat) / 2 - 1px); top: calc(var(--tgl) / 2); width: 2px; height: 100%; background: var(--burn-2); }
+.timeline li:last-child::after { display: none; }
+.timeline li::before { z-index: 1; left: 0; top: calc((var(--tgl) - var(--bulat)) / 2); width: var(--bulat); height: var(--bulat); border-radius: 50%; background: var(--bg); border: 3px solid var(--burn-2); }
 .timeline .now::before { background: var(--burn-3); border-color: var(--burn-3); }
-.timeline time { display: inline-block; padding: 3px 10px; font-weight: 600; font-size: 1rem; background: var(--burn-1); }
+.timeline time { display: flex; align-items: center; width: fit-content; height: var(--tgl); padding: 0 12px; font-weight: 600; font-size: 1rem; line-height: 1; background: var(--burn-1); }
 .timeline .now time { background: var(--burn-3); color: var(--bg); }
 .timeline h3 { margin-top: 12px; font-size: 1.5rem; }
 .as { font-weight: 600; }
@@ -214,7 +221,7 @@ footer { padding: 26px 0 34px; text-align: center; color: var(--muted); }
   .nav nav .btn { margin-top: 10px; text-align: center; padding: 13px; }
   .hero .wrap, .profile { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
-  .player { max-width: 460px; width: 100%; }
+  .player { max-width: 460px; justify-self: center; }
   .panel.main { grid-row: auto; }
   .product { grid-template-columns: minmax(0, 1fr); }
   .stage { order: -1; height: auto; min-height: 0; aspect-ratio: 1; }
@@ -226,7 +233,7 @@ footer { padding: 26px 0 34px; text-align: center; color: var(--muted); }
   .contact .last { white-space: normal; font-size: 2.3rem; line-height: 1; }
   .contact ul { grid-template-columns: 1fr; gap: 14px; }
   .data { gap: 18px 14px; }
-  .back + .lang span { display: none; }
+  .back + .lang .kode { display: none; }
   .cards { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .glow, .card { transition: none; } }

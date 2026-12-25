@@ -79,8 +79,8 @@ function paintNumber(ctx, w, h, text, o) {
     const t = (i / (steps - 1)) ** 1.7;
     const x = o.x * sw - Math.cos(o.a) * blur * t, y = o.y * sh - Math.sin(o.a) * blur * t;
     if (o.logo) {
-      const z = (o.size * sw) / 262;
-      g.setTransform(z, 0, 0, z, x - 177 * z, y - 95.5 * z); g.fill(LOGO, "evenodd"); g.resetTransform();
+      const z = (o.size * sw) / 289;
+      g.setTransform(z, 0, 0, z, x - 163.2 * z, y - 95.5 * z); g.fill(LOGO, "evenodd"); g.resetTransform();
     } else g.fillText(text, x, y);
   }
   const d = g.getImageData(0, 0, sw, sh);
@@ -239,7 +239,7 @@ function paintPhoto(ctx, w, h, img) {
   ctx.drawImage(c, 0, 0);
 }
 const posters = {
-  foto: { no: { logo: true, x: 0.52, y: 0.27, size: 0.86, a: -0.4, blur: 0.08, p: 1.02 }, type: "sepakbola", ball: { x: 0.52, y: 0.69, r: 0.33, rot: [0.5, 0.35, 0.3], a: -0.9, trail: 0.7 },
+  foto: { no: { logo: true, x: 0.54, y: 0.235, size: 0.74, a: -0.4, blur: 0.08, p: 1.02 }, type: "sepakbola", ball: { x: 0.5, y: 0.71, r: 0.31, rot: [0.5, 0.35, 0.3], a: -0.9, trail: 0.7 },
     burn: [{ x: 0.85, y: 0.98, a: -0.7, near: 0.08, far: 0.14, len: 0.4, p: 0.8, bend: 0.2 }] },
   lapangan: { no: { x: 0.5, y: 0.22, size: 0.56, a: 0.1, blur: 0.09, p: 1.1 }, floor: "lapangan",
     burn: [{ x: 0.2, y: 0.38, a: 0, near: 0.06, far: 0.16, len: 0.5, p: 0.6, bend: 0 }] },
