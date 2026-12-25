@@ -11,7 +11,7 @@ if (dariAlamat) simpan.tulis(T("id", "en"));
 
 if (EN) {
   document.documentElement.lang = "en";
-  document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+  document.querySelectorAll("[data-en]").forEach((el) => { el.innerHTML = el.dataset.en; });
   for (const a of ["alt", "aria-label", "content"]) {
     document.querySelectorAll(`[data-en-${a}]`).forEach((el) => el.setAttribute(a, el.getAttribute(`data-en-${a}`)));
   }
