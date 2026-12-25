@@ -43,8 +43,8 @@ if (EN) {
 
 const tombolBahasa = document.querySelector(".lang");
 tombolBahasa.querySelectorAll("b")[EN ? 1 : 0].className = "aktif";
-tombolBahasa.setAttribute("aria-label", T("ID EN, switch to English", "ID EN, ganti ke Bahasa Indonesia"));
-tombolBahasa.title = T("Switch to English", "Ganti ke Bahasa Indonesia");
+tombolBahasa.setAttribute("aria-label", T("ID EN, ganti ke Bahasa Inggris", "ID EN, switch to Indonesian"));
+tombolBahasa.title = T("Ganti ke Bahasa Inggris", "Switch to Indonesian");
 tombolBahasa.addEventListener("click", () => {
   const baru = T("en", "id"), alamat = new URL(location.href);
   simpan.tulis(baru);

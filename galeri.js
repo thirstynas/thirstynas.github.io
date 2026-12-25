@@ -4,24 +4,24 @@
 // Gaya produk:   desain: [{ id, nama, jenis, poster, info, gambar: [["file", "Deskripsi", "Label"]] }]
 //                poster jadi thumbnail, gambar tampil di halaman produknya.
 const jersey = (id, nama, ciri, look) => ({
-  id, nama, jenis: "Knit Jersey Design", poster: `${id}-poster.webp`,
-  info: [[T("Seri", "Series"), "Knitted Crewneck Jersey Series"], [T("Tahun", "Year"), "2026"], [T("Tampilan", "Views"), T("3D Depan, 2D Depan, 2D Belakang", "3D Front, 2D Front, 2D Back")]],
+  id, nama, jenis: T("Desain Pakaian Olahraga Rajut", "Knit Sport Shirt Design"), poster: `${id}-poster.webp`,
+  info: [[T("Seri", "Series"), T("Pakaian Olahraga Rajut Kerah Bulat", "Knitted Crewneck Sport Shirt Series")], [T("Tahun", "Year"), "2026"], [T("Tampilan", "Views"), T("3D Depan, 2D Depan, 2D Belakang", "3D Front, 2D Front, 2D Back")]],
   gambar: [
-    [`${id}-3d.webp`, T(`Mockup 3D jersey ${nama} tampak depan, ${ciri}`, `3D mockup of the ${nama} jersey, front view, ${look}`), T("3D Depan", "3D Front")],
-    [`${id}-2d-depan.webp`, T(`Gambar 2D jersey ${nama} tampak depan`, `2D drawing of the ${nama} jersey, front view`), T("2D Depan", "2D Front")],
-    [`${id}-2d-belakang.webp`, T(`Gambar 2D jersey ${nama} tampak belakang`, `2D drawing of the ${nama} jersey, back view`), T("2D Belakang", "2D Back")],
+    [`${id}-3d.webp`, T(`Gambar 3D pakaian olahraga ${nama} tampak depan, ${ciri}`, `3D mockup of the ${nama} sport shirt, front view, ${look}`), T("3D Depan", "3D Front")],
+    [`${id}-2d-depan.webp`, T(`Gambar 2D pakaian olahraga ${nama} tampak depan`, `2D drawing of the ${nama} sport shirt, front view`), T("2D Depan", "2D Front")],
+    [`${id}-2d-belakang.webp`, T(`Gambar 2D pakaian olahraga ${nama} tampak belakang`, `2D drawing of the ${nama} sport shirt, back view`), T("2D Belakang", "2D Back")],
   ],
 });
 const KLIEN = {
-  ez: { nama: "EZ Sportswear", jenis: T("Brand Sportswear dari PT Mardi Persada Group", "Sportswear Brand of PT Mardi Persada Group"), gambar: [] },
-  trc: { nama: "CV. TRC Garment", jenis: T("Jersey dan Media Sosial", "Jerseys and Social Media"), gambar: [
-    ["01.jpg", T("Tiga jersey futsal: motif kamuflase oranye, sapuan kuas biru, dan garis merah biru", "Three futsal jerseys: orange camouflage, blue brush strokes, and red and blue stripes")],
+  ez: { nama: "EZ Sportswear", jenis: T("Merek Pakaian Olahraga dari PT Mardi Persada Group", "Sportswear Brand of PT Mardi Persada Group"), gambar: [] },
+  trc: { nama: "CV. TRC Garment", jenis: T("Pakaian Olahraga dan Media Sosial", "Sport Shirts and Social Media"), gambar: [
+    ["01.jpg", T("Tiga pakaian futsal: motif kamuflase oranye, sapuan kuas biru, dan garis merah biru", "Three futsal sport shirts: orange camouflage, blue brush strokes, and red and blue stripes")],
   ] },
-  aether: { nama: "Aether.Troupe", jenis: T("Jersey dan Brand Sendiri", "Jerseys and Own Brand"), gambar: [
-    ["01.jpg", T("Jersey putih, buku panduan ukuran, dan kaos putih berlogo Aether.Troupe", "White jersey, size guide booklet, and white T-shirt with the Aether.Troupe logo")],
+  aether: { nama: "Aether.Troupe", jenis: T("Pakaian Olahraga dan Merek Sendiri", "Sport Shirts and Own Brand"), gambar: [
+    ["01.jpg", T("Pakaian olahraga putih, buku panduan ukuran, dan kaos putih berlogo Aether.Troupe", "White sport shirt, size guide booklet, and white T-shirt with the Aether.Troupe logo")],
   ] },
-  matchpoint: { nama: "CV. Match Point", jenis: T("Jersey, Merchandise, dan Media Sosial", "Jerseys, Merchandise, and Social Media"), gambar: [
-    ["01.jpg", T("Merchandise Match Point: gantungan kunci, pin, kalender, tas kertas, dan botol minum", "Match Point merchandise: key ring, pins, calendar, paper bag, and drink bottle")],
+  matchpoint: { nama: "CV. Match Point", jenis: T("Pakaian Olahraga, Suvenir, dan Media Sosial", "Sport Shirts, Merchandise, and Social Media"), gambar: [
+    ["01.jpg", T("Suvenir Match Point: gantungan kunci, pin, kalender, tas kertas, dan botol minum", "Match Point merchandise: key ring, pins, calendar, paper bag, and drink bottle")],
   ] },
   // logo: null = belum ada file logo, jadi cuma nama yang tampil
   galileo: { nama: "Galileo Maritime Academy", jenis: T("Poster, Brosur, dan Media Sosial", "Posters, Brochures, and Social Media"), logo: null, gambar: [
