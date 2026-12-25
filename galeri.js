@@ -244,7 +244,9 @@ addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") show(now + 1);
 });
 
+let alamat;
 function tampilkan(pindah) {
+  alamat = location.search;
   const param = new URLSearchParams(location.search), dariProduk = !!produk;
   id = param.get("klien");
   klien = Object.hasOwn(KLIEN, id) ? KLIEN[id] : null;
@@ -348,5 +350,6 @@ for (const tempat of [".pindah", ".others"]) $(tempat).addEventListener("click",
   scrollTo({ top: 0, behavior: "instant" });
   tampilkan(true);
 });
-addEventListener("popstate", () => tampilkan(true));
+// Klik "Hubungi Saya" (#kontak) juga memicu popstate, jadi gambar ulang hanya kalau halamannya benar-benar berganti
+addEventListener("popstate", () => { if (location.search !== alamat) tampilkan(true); });
 tampilkan(false);

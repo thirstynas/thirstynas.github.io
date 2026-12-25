@@ -260,6 +260,10 @@ h3 { font: 600 1.3rem/1.25 var(--body); }
 /* z-index: supaya tidak tertutup latar bergerak di halaman galeri */
 footer { position: relative; z-index: 1; padding: 26px 0 34px; text-align: center; color: var(--muted); }
 
+/* Di galeri latarnya menempel di layar, jadi bagian kontak dan footer diberi dasar sendiri supaya sama dengan halaman utama */
+.gallery ~ .contact { z-index: 2; background: linear-gradient(transparent, var(--bg) 110px); }
+.gallery ~ footer::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: var(--bg); }
+
 @media (min-width: 861px) and (max-width: 1240px) { .gallery .wrap { width: calc(100% - 112px); } }
 @media (max-width: 860px) {
   .pindah a { position: absolute; top: calc(var(--nav) + 76px); width: 44px; height: 44px; }
