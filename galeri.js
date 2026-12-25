@@ -41,6 +41,49 @@ const klien = Object.hasOwn(KLIEN, id) ? KLIEN[id] : null;
 const $ = (s) => document.querySelector(s);
 const make = (tag, props = {}, ...isi) => { const el = Object.assign(document.createElement(tag), props); el.append(...isi); return el; };
 
+// Path blur: salinan gambar digeser melengkung berkali-kali. Warna jenuh dibuat dominan
+// supaya jejaknya mengikuti warna desain, bukan putih kainnya.
+const RUANG = 1.7; // kanvas lebih besar dari gambar, sama dengan scale() .jejak di style.css
+async function pathBlur(src) {
+  const img = make("img", { src });
+  await img.decode();
+  const w = 360, h = Math.round(w * img.naturalHeight / img.naturalWidth);
+  const warna = make("canvas", { width: w, height: h }), a = warna.getContext("2d", { willReadFrequently: true });
+  a.drawImage(img, 0, 0, w, h);
+  const data = a.getImageData(0, 0, w, h), px = data.data;
+  let kain = 0, isi = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    const max = Math.max(px[i], px[i + 1], px[i + 2]), min = Math.min(px[i], px[i + 1], px[i + 2]);
+    const jenuh = max > 30 ? (max - min) / max : 0, terang = jenuh > .3 ? Math.max(1, 215 / max) : 1;
+    for (let k = 0; k < 3; k++) px[i + k] *= terang;
+    kain += px[i + 3];
+    px[i + 3] *= Math.min(1, .07 + jenuh * 1.2);
+    isi += px[i + 3];
+  }
+  const kuat = Math.min(3.2, Math.max(1, .62 * kain / isi)); // desain yang dominan putih dikuatkan
+  a.putImageData(data, 0, 0);
+  const hasil = make("canvas", { className: "jejak", width: Math.round(w * RUANG), height: Math.round(h * RUANG) }), c = hasil.getContext("2d");
+  const LANGKAH = 110;
+  // Dua jejak: panjang ke kiri bawah, lebih pendek ke kanan atas
+  for (const [arah, panjang, tebal] of [[-1, .8, .6], [1, 1.1, 1]]) {
+    for (let i = 0; i < LANGKAH; i++) {
+      const t = i / (LANGKAH - 1), j = t * panjang * arah;
+      c.setTransform(1, 0, 0, 1, hasil.width / 2 - w * .3 * j, hasil.height / 2 + h * arah * (.42 * j * j - .1 * Math.abs(j)));
+      c.rotate(-.5 * j);
+      c.scale(1 + .12 * t, 1 + .12 * t);
+      c.globalAlpha = .065 * kuat * tebal * (1 - t) ** .7;
+      c.drawImage(warna, -w / 2, -h / 2);
+    }
+  }
+  // Pudarkan tepinya supaya tidak terpotong dan tidak menutupi teks di samping
+  c.setTransform(hasil.width / 2, 0, 0, hasil.height / 2, hasil.width / 2, hasil.height / 2);
+  const pudar = c.createRadialGradient(0, 0, .52, 0, 0, .86);
+  pudar.addColorStop(0, "#000"); pudar.addColorStop(1, "transparent");
+  Object.assign(c, { globalAlpha: 1, globalCompositeOperation: "destination-in", fillStyle: pudar });
+  c.fillRect(-1, -1, 2, 2);
+  return hasil;
+}
+
 if (!klien) location.replace("index.html#karya");
 else {
   const url = (file) => `karya/${id}/${file}`;
@@ -81,7 +124,7 @@ else {
     // Halaman produk
     $(".gallery").classList.add("is-product");
     $(".shots").hidden = true; $(".product").hidden = false;
-    $(".back").textContent = T("Kembali ke Galeri", "Back to Gallery"); $(".back").href = galeri;
+    $(".back span").textContent = T("Kembali ke Galeri", "Back to Gallery"); $(".back").href = galeri;
     $(".detail").prepend($(".heading"));
     const besar = $(".stage img");
     foto.forEach(([file, , label], i) => {
@@ -89,9 +132,14 @@ else {
       b.addEventListener("click", () => show(i));
       $(".thumbs").append(b);
     });
-    pilih = (i) => {
+    const jejak = foto.map(() => null);
+    pilih = async (i) => {
       [besar.src, besar.alt] = [url(foto[i][0]), foto[i][1]];
       [...$(".thumbs").children].forEach((b, k) => b.setAttribute("aria-current", k === i));
+      const kanvas = await (jejak[i] ??= pathBlur(url(foto[i][0])).catch(() => null));
+      if (i !== now) return;
+      $(".jejak")?.remove();
+      if (kanvas) $(".stage").prepend(kanvas);
     };
     $(".zoom").addEventListener("click", () => viewer.showModal());
     $(".step-prev").addEventListener("click", () => show(now - 1));
