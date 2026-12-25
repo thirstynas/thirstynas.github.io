@@ -8,13 +8,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&amp;display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
     <a class="back" href="index.html#karya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg><span data-en="Back to Work">Kembali ke Karya</span></a>
     <a class="logo" href="index.html"><img src="logo-putih.svg?v=21" alt="Logo TN, ke halaman utama" data-en-alt="TN logo, go to home page" width="74" height="44"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
+    <nav id="menu-utama" aria-label="Menu utama" data-en-aria-label="Main menu">
+      <a href="index.html#home" data-en="Home">Beranda</a>
+      <a href="index.html#profil" data-en="Profile">Profil</a>
+      <a href="index.html#pengalaman" data-en="Experience">Pengalaman</a>
+      <a href="index.html#karya" data-en="Work">Karya</a>
+      <a class="btn" href="index.html#kontak" data-en="Contact Me">Hubungi Saya</a>
+    </nav>
     <button class="lang" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.600 9h16.800M3.600 15h16.800"/></svg><span class="kode"><b>ID</b><b>EN</b></span></button>
   </div>
 </header>
@@ -49,6 +57,8 @@
   </div>
 </main>
 
+<footer class="wrap">&copy; 2026 Nasrul Sarif</footer>
+
 <dialog class="viewer" aria-label="Gambar ukuran penuh" data-en-aria-label="Full-size image">
   <nav aria-label="Kontrol gambar" data-en-aria-label="Image controls">
     <button class="prev" type="button" data-en="Previous">Sebelumnya</button>
@@ -61,6 +71,6 @@
 
 <script src="bahasa.js?v=23"></script>
 <script src="galeri.js?v=23"></script>
-<script src="script.js?v=23"></script>
+<script src="script.js?v=25"></script>
 </body>
 </html>

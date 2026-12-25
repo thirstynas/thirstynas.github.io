@@ -257,7 +257,8 @@ h3 { font: 600 1.3rem/1.25 var(--body); }
   :is(.panel, .card, .player, .contact li a, .empty) { background: rgb(24 25 30 / .92); }
 }
 
-footer { padding: 26px 0 34px; text-align: center; color: var(--muted); }
+/* z-index: supaya tidak tertutup latar bergerak di halaman galeri */
+footer { position: relative; z-index: 1; padding: 26px 0 34px; text-align: center; color: var(--muted); }
 
 @media (min-width: 861px) and (max-width: 1240px) { .gallery .wrap { width: calc(100% - 112px); } }
 @media (max-width: 860px) {
@@ -290,6 +291,7 @@ footer { padding: 26px 0 34px; text-align: center; color: var(--muted); }
   .data { gap: 18px 14px; }
   .cards { grid-template-columns: 1fr; }
 }
+@media (max-width: 400px) { .back ~ .lang svg { display: none; } .nav .wrap { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } .jejak { animation: none; } }
 .shots button, .item .frame { position: relative; }
 .shots .sketsa { inset: 0; width: 100%; height: 100%; }

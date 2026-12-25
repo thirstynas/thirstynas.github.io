@@ -399,7 +399,7 @@ async function start() {
 }
 start();
 
-// Menu di layar kecil (halaman galeri tidak punya menu)
+// Menu di layar kecil
 const menu = document.querySelector(".menu"), links = document.querySelector(".nav nav");
 if (menu) {
   const toggle = (open) => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
