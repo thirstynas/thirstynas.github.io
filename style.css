@@ -298,4 +298,3 @@ footer { position: relative; z-index: 1; padding: 26px 0 34px; text-align: cente
 @media (max-width: 400px) { .back ~ .lang svg { display: none; } .nav .wrap { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } .jejak { animation: none; } }
 .shots button, .item .frame { position: relative; }
-.shots .sketsa { inset: 0; width: 100%; height: 100%; }

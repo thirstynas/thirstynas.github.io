@@ -149,7 +149,7 @@ function siapkan(src) {
 const LAMA_SKETSA = 1500; // milidetik
 const berjalan = new Set();
 const hentikanSketsa = () => { for (const stop of [...berjalan]) stop(); };
-function mainkanSketsa(asli, lama, { img, garis }, penuhi) {
+function mainkanSketsa(asli, lama, { img, garis }) {
   const kv = make("canvas", { className: "sketsa" });
   asli.after(kv);
   const skala = Math.min(devicePixelRatio || 1, 2), W = kv.width = Math.round(kv.clientWidth * skala), H = kv.height = Math.round(kv.clientHeight * skala);
@@ -157,7 +157,7 @@ function mainkanSketsa(asli, lama, { img, garis }, penuhi) {
   const c = kv.getContext("2d");
   // Tiap gambar diperkecil sekali saja di awal, jadi tiap frame ringan
   const lapisan = (el, iw, ih) => {
-    const k = make("canvas", { width: W, height: H }), g = k.getContext("2d"), s = Math[penuhi ? "max" : "min"](W / iw, H / ih);
+    const k = make("canvas", { width: W, height: H }), g = k.getContext("2d"), s = Math.min(W / iw, H / ih);
     g.imageSmoothingQuality = "high";
     if (el) g.drawImage(el, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
     return k;
@@ -286,7 +286,6 @@ function tampilkan(pindah) {
     ...urutan.filter((_, i) => i !== posisi).map(([href, textContent]) => make("a", { href, textContent })));
 
   $(".thumbs").replaceChildren(); shots.replaceChildren(); detail.replaceChildren();
-  const gambarBaru = [];
   if (produk) {
     foto.forEach(([file, , label], i) => {
       const b = make("button", { type: "button" }, make("img", { src: url(file), alt: "" }), make("span", { textContent: label }));
@@ -298,13 +297,11 @@ function tampilkan(pindah) {
   } else {
     for (const d of desain) {
       const img = make("img", { src: url(d.poster), alt: "" });
-      gambarBaru.push(img);
       shots.append(make("li", {}, make("a", { className: "item", href: `${galeri}&desain=${d.id}` },
         make("span", { className: "frame" }, img), make("b", { textContent: d.nama }), make("span", { textContent: d.jenis }))));
     }
     foto.forEach(([file, ket, caption], i) => {
       const img = make("img", { loading: i < 3 ? "eager" : "lazy", alt: "", src: url(file) }), b = make("button", { type: "button" }, img);
-      gambarBaru.push(img);
       b.setAttribute("aria-label", T(`Perbesar: ${ket}`, `Enlarge: ${ket}`));
       b.addEventListener("click", () => { show(i); viewer.showModal(); });
       shots.append(make("li", {}, b, ...(caption ? [make("p", { textContent: caption })] : [])));
@@ -312,14 +309,8 @@ function tampilkan(pindah) {
   }
 
   if (pindah && !diam.matches) {
-    // Teks muncul halus, gambar galeri yang terlihat digambar lewat sketsa
-    for (const el of [heading, ...(produk ? [$(".thumbs"), detail] : [$(".empty")])]) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" });
-    const no = giliran;
-    for (const img of gambarBaru) {
-      if (img.getBoundingClientRect().top > innerHeight) continue;
-      img.style.opacity = 0;
-      siapkan(img.src).then((p) => { if (no !== giliran || !p) img.style.opacity = ""; else mainkanSketsa(img, null, p, true); });
-    }
+    // Isi muncul halus. Efek sketsa hanya untuk gambar utama di halaman desain, tidak di halaman galeri
+    for (const el of [heading, ...(produk ? [$(".thumbs"), detail] : [shots, $(".empty")])]) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" });
   }
 
   // Siapkan tampilan lain dan tetangga lebih awal, setelah animasi selesai
@@ -329,17 +320,17 @@ function tampilkan(pindah) {
       if (produk) daftar.push(url(desain.at((posisi + geser) % desain.length).gambar[0][0]));
       else {
         const [k, v] = semua.at((posisi + geser) % semua.length);
-        for (const file of [...(v.desain || []).map((d) => d.poster), ...(v.gambar || []).map(([f]) => f)].slice(0, 3)) daftar.push(`karya/${k}/${file}`);
+        for (const file of [...(v.desain || []).map((d) => d.poster), ...(v.gambar || []).map(([f]) => f)].slice(0, 3)) new Image().src = `karya/${k}/${file}`;
         if (v.logo !== null) new Image().src = v.logo || `karya/${k}/logo.png`;
       }
     }
     for (const src of daftar) {
-      if (no !== giliran && !produk) return;
+      if (!produk) return;
       await siapkan(src);
       if (produk && !jejak.has(src)) { jejak.set(src, pathBlur(src).catch(() => null)); await jejak.get(src); }
       await new Promise((r) => setTimeout(r, 40));
     }
-  }, pindah ? LAMA_SKETSA + 200 : 700);
+  }, pindah && produk ? LAMA_SKETSA + 200 : 700);
 }
 
 for (const tempat of [".pindah", ".others"]) $(tempat).addEventListener("click", (e) => {
